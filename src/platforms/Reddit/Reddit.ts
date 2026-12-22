@@ -267,16 +267,6 @@ export default class Reddit extends Platform {
     const file = post.getFilePath(image.name);
     const leash = await this.getUploadLeash(file, image.mimetype);
     const imageUrl = await this.uploadFile(leash, file);
-    this.user.log.info({
-      sr: this.SUBREDDIT || undefined,
-      flair_id: this.FLAIR || undefined,
-      flair_text: this.FLAIR_TEXT || undefined,
-      kind: "image",
-      title: title,
-      url: imageUrl,
-      api_type: "json",
-      extension: "json",
-    });
     if (!dryrun) {
       const response = (await this.api.post("submit", {
         sr: this.SUBREDDIT || undefined,
