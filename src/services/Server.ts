@@ -41,7 +41,8 @@ export default class Server {
     //response.setHeader("Access-Control-Request-Method", "*");
     response.setHeader("Access-Control-Allow-Methods", "OPTIONS, GET, POST");
     //response.setHeader("Access-Control-Allow-Headers", "*");
-    const requestedHeaders = request.headers['access-control-request-headers'] || 'Content-Type';
+    const requestedHeaders =
+      request.headers["access-control-request-headers"] || "Content-Type";
     response.setHeader("Access-Control-Allow-Headers", requestedHeaders);
     response.setHeader("Access-Control-Allow-Credentials", "true");
 

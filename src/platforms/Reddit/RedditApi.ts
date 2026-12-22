@@ -121,12 +121,37 @@ export default class RedditApi {
    */
   private async handleRedditError(error: ApiResponseError): Promise<object> {
     if (error.responseData) {
-      if (error.responseData.json?.errors?.length) {
+      const errors = error.responseData.json?.errors;
+      if (errors?.length) {
         error.message +=
-          ":" +
-          error.responseData.json.errors[0] +
-          "-" +
-          error.responseData.json.errors.slice(1).join();
+          ":" + errors.map((e: string[]) => e.join(": ")).join("; ");
+      } else {
+        switch (error.response?.status) {
+          case 400:
+            error.message +=
+              "- 400: Request rejected. Please check the post and its attachments.";
+            break;
+          case 401:
+            error.message +=
+              "- 401: Authorization expired. Please reconnect your Reddit account.";
+            break;
+          case 403:
+            error.message +=
+              "- 403: Request refused. You may not have permission to post there.";
+            break;
+          case 404:
+            error.message += "- 404: Requested resource could not be found.";
+            break;
+          case 429:
+            error.message +=
+              "- 429: Reddit is temporarily rate-limiting your requests. Please try again later.";
+            break;
+          default:
+            error.message +=
+              "- " +
+              error.response?.status +
+              ": Something went wrong while communicating with Reddit.";
+        }
       }
     } else {
       if (error instanceof SyntaxError) {

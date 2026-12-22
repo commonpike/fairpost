@@ -364,13 +364,10 @@ export default class Reddit extends Platform {
       [name: string]: string;
     };
   }> {
-    const filename = basename(file);
-
-    const form = new FormData();
-    form.append("filepath", filename);
-    form.append("mimetype", mimetype);
-
-    const leash = (await this.api.postForm("media/asset.json", form)) as {
+    const leash = (await this.api.post("media/asset.json", {
+      filepath: basename(file),
+      mimetype: mimetype,
+    })) as {
       args: {
         action: string;
         fields: {
